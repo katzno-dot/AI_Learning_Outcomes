@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI K–12 Learning Outcomes Framework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Page */
+  --page:  #F2F1ED;
+  --white: #FFFFFF;
+  --ink:   #111111;
+  --ink2:  #2A2A2A;
+  --ink3:  #666666;
+  --rule2: #CCCAC3;
+
+  /* grid line color */
+  --gridline: rgba(17,17,17,0.55);
+
+  /* THEMES */
+  --T:       #0D7A8A;   /* Transparency */
+  --T-lt:    #C8E9ED;
+  --T-mid:   #B2DDE3;
+  --T-guide: #9DD4DB;
+
+  --A:       #A3286A;   /* Accuracy */
+  --A-lt:    #EFC4DA;
+  --A-mid:   #E0AACB;
+  --A-guide: #DFA0C5;
+
+  --L:       #C2620A;   /* Learning */
+  --L-lt:    #F5D4B0;
+  --L-mid:   #F0C49A;
+  --L-guide: #EDB882;
+
+  /* GRADES */
+  --g912:    #1E4D8C;
+  --g912-lt: #C8D9F0;
+  --g912-bd: #8AADD8;
+
+  --g68:     #4A7CC7;
+  --g68-lt:  #DDEAF9;
+  --g68-bd:  #A8C4ED;
+
+  --g35:     #9BBDE8;
+  --g35-lt:  #EEF5FD;
+  --g35-bd:  #C8DEFA;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 400;
+}
+
+/* ══════════════════════════════════════
+   HEADER
+══════════════════════════════════════ */
+.hdr {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(242,241,237,0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1.5px solid var(--rule2);
+}
+.hdr-inner {
+  max-width: 1440px; margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 52px);
+  height: 62px;
+  display: flex; align-items: center; gap: 16px;
+}
+
+.wordmark h1 {
+  font-size: 15px; font-weight: 900;
+  color: var(--ink); letter-spacing: -0.025em;
+  line-height: 1.2; white-space: nowrap;
+}
+.wordmark p {
+  font-size: 10px; font-weight: 500; color: var(--ink2);
+  letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px;
+  display: flex; gap: 8px; align-items: center;
+}
+.dot {
+  width: 6px; height: 6px; border-radius: 999px; background: var(--ink3);
+  opacity: .7;
+}
+.status {
+  font-weight: 700; letter-spacing: .08em;
+  opacity: .85;
+}
+
+.hdr-div { width: 1px; height: 28px; background: var(--rule2); flex-shrink: 0; }
+
+.filters {
+  display: flex; gap: 5px; align-items: center;
+  flex-wrap: wrap; flex: 1; min-width: 0;
+}
+.flbl {
+  font-size: 10px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .12em; color: var(--ink2);
+  margin-right: 2px; white-space: nowrap; flex-shrink: 0;
+}
+
+.pill {
+  padding: 5px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer; border: 1.5px solid var(--rule2);
+  background: var(--white); color: var(--ink2);
+  font-family: 'Inter', sans-serif;
+  transition: all 130ms var(--ease);
+  white-space: nowrap; flex-shrink: 0;
+}
+.pill:hover { border-color: var(--ink2); color: var(--ink2); }
+.pill.on-T    { background: var(--T);    border-color: var(--T);    color: #fff; font-weight: 700; }
+.pill.on-A    { background: var(--A);    border-color: var(--A);    color: #fff; font-weight: 700; }
+.pill.on-L    { background: var(--L);    border-color: var(--L);    color: #fff; font-weight: 700; }
+.pill.on-g35  { background: var(--g35);  border-color: var(--g35);  color: #fff; font-weight: 700; }
+.pill.on-g68  { background: var(--g68);  border-color: var(--g68);  color: #fff; font-weight: 700; }
+.pill.on-g912 { background: var(--g912); border-color: var(--g912); color: #fff; font-weight: 700; }
+
+.search-wrap { position: relative; width: 196px; flex-shrink: 0; }
+.search-icon {
+  position: absolute; left: 10px; top: 50%;
+  transform: translateY(-50%); color: var(--ink2); pointer-events: none;
+}
+#search {
+  width: 100%; padding: 6px 10px 6px 30px;
+  background: var(--white); border: 1.5px solid var(--rule2);
+  border-radius: 20px; color: var(--ink);
+  font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 400;
+  outline: none; transition: border-color 130ms;
+}
+#search:focus { border-color: var(--T); }
+#search::placeholder { color: var(--ink2); }
+
+/* ══════════════════════════════════════
+   MAIN
+══════════════════════════════════════ */
+main {
+  max-width: 1440px; margin: 0 auto;
+  padding: 36px clamp(16px, 3vw, 52px) 100px;
+  display: flex; flex-direction: column; gap: 40px;
+}
+
+/* ══════════════════════════════════════
+   THEME SECTION
+══════════════════════════════════════ */
+.theme-section {
+  background: var(--white);
+  border-radius: 14px;
+  border: 1.5px solid var(--rule2);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04);
+}
+
+/* Top colour bar */
+.theme-topbar { height: 6px; }
+.T .theme-topbar { background: var(--T); }
+.A .theme-topbar { background: var(--A); }
+.L .theme-topbar { background: var(--L); }
+
+/* Theme title row */
+.theme-hdr {
+  padding: 20px 28px 18px;
+  border-bottom: 1.5px solid var(--rule2);
+  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+}
+.theme-name {
+  font-size: 28px; font-weight: 900;
+  letter-spacing: -0.04em; line-height: 1;
+}
+.T .theme-name { color: var(--T); }
+.A .theme-name { color: var(--A); }
+.L .theme-name { color: var(--L); }
+
+.theme-desc {
+  font-size: 13px; font-weight: 400;
+  color: var(--ink2); line-height: 1.4;
+}
+
+/* ══════════════════════════════════════
+   GRID
+══════════════════════════════════════ */
+.grid-wrap {
+  display: grid;
+  grid-template-columns: 220px repeat(var(--ncols, 3), 1fr);
+
+  border-top: 1px solid var(--gridline);
+  border-left: 1px solid var(--gridline);
+}
+
+/* Column header row */
+.col-hdrs { display: contents; }
+
+.ch-spacer {
+  border-right: 1px solid var(--gridline);
+  border-bottom: 1px solid var(--gridline);
+}
+.T .ch-spacer { background: var(--T-lt); }
+.A .ch-spacer { background: var(--A-lt); }
+.L .ch-spacer { background: var(--L-lt); }
+
+.col-hdr {
+  padding: 10px 12px;
+  border-right: 1px solid var(--gridline);
+  border-bottom: 1px solid var(--gridline);
+  display: flex; align-items: center; gap: 8px;
+  min-height: 42px;
+}
+.T .col-hdr { background: var(--T-lt); }
+.A .col-hdr { background: var(--A-lt); }
+.L .col-hdr { background: var(--L-lt); }
+
+.col-hdr-swatch {
+  width: 10px; height: 10px; border-radius: 999px;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.85);
+  flex-shrink: 0;
+}
+.col-hdr-label {
+  font-size: 12px; font-weight: 800; letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* Sub-theme row */
+.sub-row { display: contents; }
+
+.sub-label {
+  padding: 14px 14px 14px 14px;
+  border-right: 1px solid var(--gridline);
+  border-bottom: 1px solid var(--gridline);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.T .sub-label { background: var(--T-mid); }
+.A .sub-label { background: var(--A-mid); }
+.L .sub-label { background: var(--L-mid); }
+
+.sub-name {
+  font-size: 13px; font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.sub-stmt {
+  font-size: 12px; line-height: 1.35;
+  color: var(--ink2);
+}
+
+.grade-cell {
+  padding: 10px 10px 12px;
+  border-right: 1px solid var(--gridline);
+  border-bottom: 1px solid var(--gridline);
+  display: flex; flex-direction: column;
+  gap: 8px;
+  min-height: 68px;
+}
+
+/* Grade cell backgrounds (keep mostly neutral) */
+.cg35  { background: var(--g35-lt); }
+.cg68  { background: var(--g68-lt); }
+.cg912 { background: var(--g912-lt); }
+
+/* Outcome card */
+.outcome-card {
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(17,17,17,0.12);
+  border-radius: 12px;
+  padding: 10px 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Guidance box */
+.guidance-box {
+  border-radius: 12px;
+  padding: 10px 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--ink);
+  border: 1px solid rgba(17,17,17,0.16);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+/* Theme-compatible guidance colors */
+.T .guidance-box { background: var(--T-guide); }
+.A .guidance-box { background: var(--A-guide); }
+.L .guidance-box { background: var(--L-guide); }
+
+.empty-cell { color: rgba(17,17,17,0.45); font-weight: 700; font-size: 12px; }
+
+/* Highlight */
+mark {
+  background: rgba(13,122,138,0.18);
+  padding: 0 .08em;
+  border-radius: 6px;
+}
+
+/* Footer notice / warnings */
+#nores {
+  position: fixed;
+  left: 50%; bottom: 18px;
+  transform: translateX(-50%);
+  background: rgba(17,17,17,0.92);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+#nores.show { opacity: 1; transform: translateX(-50%) translateY(-2px); }
+
+#banner {
+  max-width: 1440px;
+  margin: 18px auto 0;
+  padding: 0 clamp(16px, 3vw, 52px);
+  display: none;
+}
+.banner-inner {
+  background: rgba(17,17,17,0.06);
+  border: 1.5px solid var(--rule2);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: var(--ink2);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.banner-inner strong { color: var(--ink); }
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 900px) {
+  .grid-wrap { display: block; border: none; }
+  .ch-spacer { display: none; }
+  .col-hdrs {
+    display: flex; flex-wrap: wrap;
+    border-bottom: 1px solid var(--gridline);
+    background: var(--page);
+    padding: 8px 14px; gap: 14px;
+  }
+  .col-hdr {
+    border-right: none; border-bottom: none;
+    padding: 4px 0; background: transparent;
+  }
+  .sub-row { display: block; border-bottom: 1px solid var(--gridline); }
+  .sub-row.last-row { border-bottom: none; }
+  .sub-label { border-right: none; }
+  .grade-cell { border-right: none; }
+  .sub-row.last-row .sub-label,
+  .sub-row.last-row .grade-cell { border-bottom: 1px solid var(--gridline); }
+}
+
+@media (max-width: 520px) {
+  .hdr-inner { height: auto; padding: 10px 16px; flex-wrap: wrap; gap: 8px; }
+  .filters { gap: 4px; }
+  .pill { padding: 4px 10px; font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="wordmark">
+      <h1>AI K–12 Learning Outcomes</h1>
+      <p>
+        <span>Framework Explorer</span>
+        <span class="dot"></span>
+        <span id="status" class="status">Loading live sheet…</span>
+      </p>
+    </div>
+    <div class="hdr-div"></div>
+
+    <div class="filters">
+      <span class="flbl">Theme</span>
+      <button class="pill on-T"    onclick="tog('theme','Transparency',this,'on-T')">Transparency</button>
+      <button class="pill on-A"    onclick="tog('theme','Accuracy',this,'on-A')">Accuracy</button>
+      <button class="pill on-L"    onclick="tog('theme','Learning',this,'on-L')">Learning</button>
+
+      <div class="hdr-div"></div>
+
+      <span class="flbl">Grade</span>
+      <button class="pill on-g35"  onclick="tog('grade','Grades 3-5',this,'on-g35')">Grades 3–5</button>
+      <button class="pill on-g68"  onclick="tog('grade','Grades 6-8',this,'on-g68')">Grades 6–8</button>
+      <button class="pill on-g912" onclick="tog('grade','Grades 9-12',this,'on-g912')">Grades 9–12</button>
+
+      <div class="hdr-div"></div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input id="search" type="text" placeholder="Search outcomes…" oninput="render()">
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="banner">
+  <div class="banner-inner" id="bannerInner"></div>
+</div>
+
+<main id="main"></main>
+<div id="nores">No outcomes match your filters.</div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   ✅ GOOGLE SHEET CSV URL (EDIT THIS)
+   This must be a *published* Google Sheet CSV link.
+   Example format:
+   https://docs.google.com/spreadsheets/d/e/.../pub?gid=0&single=true&output=csv
+────────────────────────────────────────────────────────────── */
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTc0EhdBL4K4hV_9HYol7CqA8A1oE91ejC3JW9FpcEa62W0vV2xabNO8euCCyIp6Wph9_4PIHl-XEfp/pub?gid=0&single=true&output=csv";
+
+/* ─────────────────────────────────────────────────────────────
+   Sheet columns expected (header row):
+   Theme | Sub Theme | Grade Band | Learning Outcome Statement | Guidence | Learning Outcome Detail
+   (Guidence is intentionally spelled as you provided.)
+────────────────────────────────────────────────────────────── */
+
+let DATA = []; // will be filled from the sheet
+
+const TORDER = ["Transparency","Accuracy","Learning"];
+const GCOLS  = ["Grades 3-5","Grades 6-8","Grades 9-12"];
+
+const TM = {
+  Transparency: { cls:"T", desc:"Understanding AI systems, ethics, and responsible use" },
+  Accuracy:     { cls:"A", desc:"Evaluating, synthesizing, and skilfully using AI-generated information" },
+  Learning:     { cls:"L", desc:"Using AI to enhance learning, creativity, productivity, and career readiness" },
+};
+
+const GM = {
+  "Grades 3-5":  { cls:"cg35",  swatch:"var(--g35)",  lbl:"Grades 3–5"  },
+  "Grades 6-8":  { cls:"cg68",  swatch:"var(--g68)",  lbl:"Grades 6–8"  },
+  "Grades 9-12": { cls:"cg912", swatch:"var(--g912)", lbl:"Grades 9–12" },
+};
+
+const SEL = { themes: new Set(TORDER), grades: new Set(GCOLS) };
+
+function setStatus(text) {
+  const el = document.getElementById('status');
+  if (el) el.textContent = text;
+}
+
+function showBanner(html) {
+  const b = document.getElementById('banner');
+  const inner = document.getElementById('bannerInner');
+  inner.innerHTML = html;
+  b.style.display = 'block';
+}
+
+function tog(type, val, btn, cls) {
+  const set = type === 'theme' ? SEL.themes : SEL.grades;
+  if (set.has(val)) {
+    if (set.size === 1) return;
+    set.delete(val);
+    btn.className = 'pill';
+  } else {
+    set.add(val);
+    btn.className = `pill ${cls}`;
+  }
+  render();
+}
+
+function hl(txt, q) {
+  if (!q || !txt) return txt || '';
+  return txt.replace(
+    new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'),
+    '<mark>$1</mark>'
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CSV parsing (handles quoted commas/newlines)
+────────────────────────────────────────────────────────────── */
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = "", inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    const n = text[i + 1];
+
+    if (c === '"' && inQuotes && n === '"') { field += '"'; i++; continue; }
+    if (c === '"') { inQuotes = !inQuotes; continue; }
+
+    if (!inQuotes && c === ',') { row.push(field); field = ""; continue; }
+    if (!inQuotes && (c === '\n' || c === '\r')) {
+      if (c === '\r' && n === '\n') i++;
+      row.push(field); field = "";
+      if (row.some(v => String(v).trim() !== "")) rows.push(row);
+      row = [];
+      continue;
+    }
+    field += c;
+  }
+  row.push(field);
+  if (row.some(v => String(v).trim() !== "")) rows.push(row);
+  return rows;
+}
+
+function normHeader(h) {
+  return String(h || "")
+    .replace(/^\uFEFF/, "") // BOM
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function toObjects(rows) {
+  const headers = rows[0].map(normHeader);
+  return rows.slice(1).map(r => {
+    const o = {};
+    headers.forEach((h, idx) => o[h] = (r[idx] ?? "").toString().trim());
+    return o;
+  });
+}
+
+function normGrade(raw) {
+  const v = String(raw || "").trim();
+  if (!v) return "";
+  // normalize en-dash/em-dash to hyphen so it matches filter keys
+  return v.replace(/[–—]/g, "-");
+}
+
+async function loadFromSheetCSV() {
+  const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+  if (!res.ok) throw new Error(`CSV fetch failed (${res.status})`);
+
+  const csvText = await res.text();
+  const rows = parseCSV(csvText);
+  if (!rows.length) throw new Error("CSV returned no rows.");
+
+  const objs = toObjects(rows);
+
+  // Map sheet columns → the keys used by the renderer (t, s, g, q, guidance, d)
+  // Your sheet headers:
+  // Theme | Sub Theme | Grade Band | Learning Outcome Statement | Guidence | Learning Outcome Detail
+  DATA = objs
+    .map(r => ({
+      t: (r["Theme"] || "").trim(),
+      s: (r["Sub Theme"] || "").trim(),
+      g: normGrade(r["Grade Band"] || ""),
+      q: (r["Learning Outcome Statement"] || "").trim(),
+      guidance: (r["Guidence"] ?? r["Guidance"] ?? "").toString().trim(),
+      d: (r["Learning Outcome Detail"] || "").trim()
+    }))
+    // keep only meaningful rows
+    .filter(r => r.t && r.s && r.g && (r.q || r.d));
+
+  // Optional: if the sheet contains grades beyond these, they simply won’t display.
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Render (same structure as your original)
+────────────────────────────────────────────────────────────── */
+function render() {
+  const qRaw = document.getElementById('search').value.trim();
+  const q    = qRaw.toLowerCase();
+  const wrap = document.getElementById('main');
+  wrap.innerHTML = '';
+  const vg = GCOLS.filter(g => SEL.grades.has(g));
+
+  TORDER.forEach(theme => {
+    if (!SEL.themes.has(theme)) return;
+    const tm   = TM[theme];
+    const subs = [...new Set(DATA.filter(r => r.t === theme).map(r => r.s))];
+
+    const rows = [];
+    subs.forEach(sub => {
+      const gi = {};
+      let hasAny = false;
+      vg.forEach(grade => {
+        const items = DATA
+          .filter(r => r.t === theme && r.s === sub && r.g === grade)
+          .filter(r => {
+            if (!q) return true;
+            return [r.q, r.d, r.guidance, sub, theme].some(x => x && x.toLowerCase().includes(q));
+          });
+        gi[grade] = items;
+        if (items.length) hasAny = true;
+      });
+      if (hasAny) rows.push({ sub, gi });
+    });
+
+    if (!rows.length) return;
+
+    // Section
+    const section = document.createElement('div');
+    section.className = `theme-section ${tm.cls}`;
+
+    // Top colour bar
+    const topbar = document.createElement('div');
+    topbar.className = 'theme-topbar';
+    section.appendChild(topbar);
+
+    // Theme header
+    const thdr = document.createElement('div');
+    thdr.className = 'theme-hdr';
+    thdr.innerHTML = `
+      <div class="theme-name">${hl(theme, qRaw)}</div>
+      <div class="theme-desc">${tm.desc}</div>`;
+    section.appendChild(thdr);
+
+    // Grid
+    const grid = document.createElement('div');
+    grid.className = 'grid-wrap';
+    grid.style.setProperty('--ncols', vg.length);
+
+    // Column header row
+    const chRow = document.createElement('div');
+    chRow.className = 'col-hdrs';
+
+    const spacer = document.createElement('div');
+    spacer.className = 'ch-spacer';
+    chRow.appendChild(spacer);
+
+    vg.forEach(grade => {
+      const gm  = GM[grade];
+      const hdr = document.createElement('div');
+      hdr.className = `col-hdr ${gm.cls}`;
+      hdr.innerHTML = `
+        <div class="col-hdr-swatch" style="background:${gm.swatch}"></div>
+        <span class="col-hdr-label">${hl(gm.lbl, qRaw)}</span>`;
+      chRow.appendChild(hdr);
+    });
+    grid.appendChild(chRow);
+
+    // Sub-theme rows
+    rows.forEach(({ sub, gi }, rowIdx) => {
+      const stmt = gi[vg[0]]?.[0]?.q || '';
+      const isLast = rowIdx === rows.length - 1;
+
+      const row = document.createElement('div');
+      row.className = `sub-row${isLast ? ' last-row' : ''}`;
+
+      // Label cell
+      const lbl = document.createElement('div');
+      lbl.className = 'sub-label';
+      lbl.innerHTML = `
+        <div class="sub-name">${hl(sub, qRaw)}</div>
+        <div class="sub-stmt">${hl(stmt, qRaw)}</div>`;
+      row.appendChild(lbl);
+
+      // Grade cells
+      vg.forEach(grade => {
+        const gm    = GM[grade];
+        const items = gi[grade].filter(r => r.d);
+
+        const cell = document.createElement('div');
+        cell.className = `grade-cell ${gm.cls}`;
+
+        if (items.length) {
+          // Guidance appears ONCE per cell, under the column header area (top of cell)
+          const guidanceText = items[0].guidance || '';
+          if (guidanceText) {
+            const guideBox = document.createElement('div');
+            guideBox.className = 'guidance-box';
+            guideBox.innerHTML = hl(guidanceText, qRaw);
+            cell.appendChild(guideBox);
+          }
+
+          // Outcome cards
+          items.forEach(r => {
+            const card = document.createElement('div');
+            card.className = 'outcome-card';
+            card.innerHTML = hl(r.d, qRaw);
+            cell.appendChild(card);
+          });
+        } else {
+          cell.innerHTML = `<span class="empty-cell">—</span>`;
+        }
+
+        row.appendChild(cell);
+      });
+
+      grid.appendChild(row);
+    });
+
+    section.appendChild(grid);
+    wrap.appendChild(section);
+  });
+
+  const hasContent = wrap.children.length > 0;
+  document.getElementById('nores').className = hasContent ? '' : 'show';
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Boot
+────────────────────────────────────────────────────────────── */
+(async function boot(){
+  // Heads-up for local file opening (Safari often blocks fetch from file://)
+  if (location.protocol === "file:") {
+    showBanner(
+      `<strong>Note:</strong> You opened this file locally (<code>file://</code>). Many browsers (especially Safari) may block loading the Google Sheet CSV.
+       To ensure the live sheet loads, serve this HTML over HTTP (e.g., a simple local server or any website host).`
+    );
+  }
+
+  try {
+    await loadFromSheetCSV();
+    setStatus(`Live sheet loaded (${DATA.length} rows)`);
+  } catch (e) {
+    console.warn(e);
+    setStatus("Live sheet failed — showing empty view");
+    showBanner(
+      `<strong>Couldn’t load the Google Sheet CSV.</strong><br>
+       Check that the sheet is published, the URL is correct, and your network allows access.<br>
+       <span style="opacity:.85">Error: ${String(e.message || e)}</span>`
+    );
+  }
+
+  render();
+})();
+</script>
+
+</body>
+</html>
